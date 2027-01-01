@@ -2981,3 +2981,69 @@ body.product-modal-open {
   border-radius: 6px;
 }
 
+/* SV PRODUCT SEARCH CLEAR BUTTON UPGRADE */
+.product-search { width:100%; max-width:600px; min-height:50px; box-sizing:border-box; }
+.product-search input { flex:1; min-width:0; }
+.product-search-clear {
+  width:30px; height:30px; flex:0 0 30px; display:grid; place-items:center;
+  border:0; border-radius:50%; background:#edf4fa; color:#18324c;
+  font-size:23px; line-height:1; cursor:pointer;
+}
+.product-search-clear:hover { background:#087bd5; color:#fff; }
+.product-search-clear[hidden] { display:none !important; }
+@media (max-width:600px) {
+  .product-tools { gap:14px; margin:20px 0 25px; }
+  .product-search { max-width:100%; padding:11px 13px; }
+  .product-filters { gap:8px; }
+  .product-filter { padding:9px 13px; font-size:11px; }
+}
+
+
+/* SV PREMIUM 3D ANIMATION UPGRADE V1 */
+.hero-image { position:relative; isolation:isolate; overflow:hidden; }
+.hero-image img { transition:transform 1s ease,filter 1s ease; }
+.hero-image.sv-electric-motion img { animation:sv-house-light 7s ease-in-out infinite alternate; }
+.hero-image.sv-electric-motion::before {
+ content:""; position:absolute; z-index:2; inset:-30%; pointer-events:none;
+ background:linear-gradient(115deg,transparent 42%,rgba(74,194,255,.12) 47%,rgba(104,220,255,.65) 49%,rgba(74,194,255,.12) 51%,transparent 56%);
+ transform:translateX(-100%); animation:sv-electric-flow 5s ease-in-out infinite;
+}
+.hero-image.sv-electric-motion::after {
+ content:""; position:absolute; z-index:1; inset:0; pointer-events:none;
+ background:radial-gradient(ellipse at 75% 80%,rgba(255,194,91,.25),transparent 48%);
+ animation:sv-light-glow 3.5s ease-in-out infinite alternate;
+}
+.service-card {
+ transform:perspective(900px) rotateX(var(--sv-rotate-x,0deg)) rotateY(var(--sv-rotate-y,0deg));
+ transform-style:preserve-3d;
+ transition:transform .3s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.service-card:hover { transform:perspective(900px) rotateX(var(--sv-rotate-x,0deg)) rotateY(var(--sv-rotate-y,0deg)) translateY(-8px); }
+.sv-reveal { opacity:0; transform:translateY(24px); transition:opacity .65s ease,transform .65s ease; }
+.sv-reveal.sv-visible { opacity:1; transform:translateY(0); }
+@keyframes sv-electric-flow { 0%,15%{transform:translateX(-100%);opacity:0} 35%{opacity:1} 75%,100%{transform:translateX(100%);opacity:0} }
+@keyframes sv-house-light { from{filter:brightness(.96)} to{filter:brightness(1.09) saturate(1.08)} }
+@keyframes sv-light-glow { from{opacity:.35} to{opacity:.9} }
+@media(max-width:700px) { .service-card{transform:none!important} }
+@media(prefers-reduced-motion:reduce) {
+ .hero-image.sv-electric-motion img,.hero-image.sv-electric-motion::before,.hero-image.sv-electric-motion::after{animation:none!important}
+ .sv-reveal{opacity:1!important;transform:none!important;transition:none!important}
+ .service-card{transform:none!important}
+}
+
+
+/* SV TWO IMAGE HERO V1 */
+.hero-image-pair {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  padding: 10px !important;
+}
+.hero-image-pair > img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  object-fit: cover !important;
+  border-radius: 10px !important;
+}

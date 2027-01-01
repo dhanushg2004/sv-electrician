@@ -489,6 +489,14 @@
 /* PRODUCT CATALOGUE SEARCH AND FILTERS */
 (() => {
   const search = document.querySelector("#product-search");
+  const clearButton = document.createElement("button");
+  clearButton.type = "button";
+  clearButton.className = "product-search-clear";
+  clearButton.textContent = "\u00d7";
+  clearButton.setAttribute("aria-label", "Clear product search");
+  clearButton.hidden = true;
+  search.parentElement.appendChild(clearButton);
+
   const filters = document.querySelectorAll(".product-filter");
   const cards = document.querySelectorAll(".product-v2-card");
   const count = document.querySelector("#product-result-count");
@@ -509,6 +517,8 @@
 
   function filterProducts() {
     const query = search.value.trim().toLowerCase();
+    clearButton.hidden = !search.value;
+
     let visible = 0;
 
     cards.forEach(card => {
@@ -543,6 +553,13 @@
 
   search.addEventListener("input", filterProducts);
 
+  clearButton.addEventListener("click", () => {
+    search.value = "";
+    filterProducts();
+    search.focus();
+  });
+
+
   filters.forEach(button => {
     button.addEventListener("click", () => {
       activeCategory = button.dataset.filter || "all";
@@ -553,3 +570,44 @@
   filterProducts();
 })();
 
+
+/* SV PREMIUM MOTION UPGRADE V1 */
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.querySelector(".hero-image");
+  const cards = document.querySelectorAll(".service-card");
+  const items = document.querySelectorAll(".section-head, .service-card, .product-v2-card, .about-v2-layout");
+
+  if (hero) hero.classList.add("sv-electric-motion");
+
+  if (!reduce && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("sv-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    items.forEach(item => {
+      item.classList.add("sv-reveal");
+      observer.observe(item);
+    });
+  } else {
+    items.forEach(item => item.classList.add("sv-visible"));
+  }
+
+  if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    cards.forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--sv-rotate-x", `${(0.5-(event.clientY-r.top)/r.height)*6}deg`);
+        card.style.setProperty("--sv-rotate-y", `${((event.clientX-r.left)/r.width-0.5)*6}deg`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--sv-rotate-x", "0deg");
+        card.style.setProperty("--sv-rotate-y", "0deg");
+      });
+    });
+  }
+})();
